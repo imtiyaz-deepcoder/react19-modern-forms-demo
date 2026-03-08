@@ -1,16 +1,36 @@
-# React + Vite
+# React 19 Modern Forms Demo
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This project is a small demo application built to explore modern form handling patterns in React 19.
 
-Currently, two official plugins are available:
+It uses a simple property bidding workflow to demonstrate how React 19 simplifies async form submissions and UI state management using built-in APIs.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features
 
-## React Compiler
+- Form submission with the `action` prop
+- Reading user input with `FormData`
+- Result handling with `useActionState`
+- Nested pending UI with `useFormStatus`
+- Optimistic list updates with `useOptimistic`
+- Rollback behavior when a simulated submission fails
+- Native HTML form validation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Demo Scenario
 
-## Expanding the ESLint configuration
+The app shows a fictional property listing and allows a user to place a bid.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+When the form is submitted:
+
+- the bid is added to the list immediately using optimistic UI
+- the submit button shows a pending state
+- the action returns either success or failure after a short simulated delay
+- failed submissions roll back automatically
+
+## Simulated Failure Rule
+
+To demonstrate rollback behavior, the app intentionally rejects any bid where the email contains the word `fail`.
+
+Example:
+
+- `fail@temp.com` → simulated server rejection 
+
+
